@@ -1,0 +1,251 @@
+{
+  "suite": "phase1",
+  "cases": [
+    {
+      "name": "convex_fill",
+      "svg": "../phase0_cases/convex_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Convex fill direct SkPath vs legacy adapter should remain identical."
+    },
+    {
+      "name": "nonconvex_fill",
+      "svg": "../phase0_cases/nonconvex_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Non-convex fill direct SkPath vs legacy adapter."
+    },
+    {
+      "name": "nonconvex_fill_msaa",
+      "svg": "../phase0_cases/nonconvex_fill.svg",
+      "args": ["--fills-only", "--aa=msaa"],
+      "description": "Non-convex fill should remain direct/legacy identical under tessellation MSAA."
+    },
+    {
+      "name": "evenodd_hole",
+      "svg": "../phase0_cases/evenodd_hole.svg",
+      "args": ["--fills-only"],
+      "description": "Even-odd fill path semantics should remain identical."
+    },
+    {
+      "name": "stroke_line",
+      "svg": "../phase0_cases/stroke_line.svg",
+      "args": ["--strokes-only"],
+      "description": "Current polyline stroke import direct vs legacy adapter."
+    },
+    {
+      "name": "primitive_line_stroke",
+      "svg": "primitive_line_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <line> should remain a line path, not a cubic-normalized contour."
+    },
+    {
+      "name": "primitive_polyline_stroke",
+      "svg": "primitive_polyline_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <polyline> should preserve line-segment verbs through the loader."
+    },
+    {
+      "name": "primitive_cubic_dashed_stroke",
+      "svg": "primitive_cubic_dashed_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original dashed SVG <path> stroke should apply upstream dash path-effect before tessellation."
+    },
+    {
+      "name": "stroke_cubic",
+      "svg": "../phase0_cases/stroke_cubic.svg",
+      "args": ["--strokes-only"],
+      "description": "Current cubic stroke import after loader flattening."
+    },
+    {
+      "name": "primitive_rect_fill",
+      "svg": "primitive_rect_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <rect> should preserve rect/line semantics instead of cubic normalization."
+    },
+    {
+      "name": "primitive_rect_stroke",
+      "svg": "primitive_rect_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <rect> stroke should preserve rect semantics before style/tessellation."
+    },
+    {
+      "name": "primitive_circle_fill",
+      "svg": "primitive_circle_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <circle> should preserve conic-based path structure."
+    },
+    {
+      "name": "primitive_circle_stroke",
+      "svg": "primitive_circle_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <circle> stroke should preserve conic-based path structure before style/tessellation."
+    },
+    {
+      "name": "primitive_ellipse_fill",
+      "svg": "primitive_ellipse_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <ellipse> should preserve oval path structure instead of cubic normalization."
+    },
+    {
+      "name": "primitive_ellipse_stroke",
+      "svg": "primitive_ellipse_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <ellipse> stroke should preserve oval path structure before style/tessellation."
+    },
+    {
+      "name": "primitive_polygon_fill",
+      "svg": "primitive_polygon_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <polygon> should preserve closed line-segment verbs through the loader."
+    },
+    {
+      "name": "primitive_polygon_stroke",
+      "svg": "primitive_polygon_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <polygon> stroke should preserve closed line-segment verbs before style/tessellation."
+    },
+    {
+      "name": "primitive_round_rect_fill",
+      "svg": "primitive_round_rect_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG rounded <rect> should preserve rrect semantics instead of flattening to generic cubic contours."
+    },
+    {
+      "name": "primitive_round_rect_stroke",
+      "svg": "primitive_round_rect_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG rounded <rect> stroke should preserve rrect semantics before style/tessellation."
+    },
+    {
+      "name": "primitive_round_rect_stroke_msaa",
+      "svg": "primitive_round_rect_stroke.svg",
+      "args": ["--strokes-only", "--aa=msaa"],
+      "description": "Rounded <rect> stroke should remain direct/legacy identical under tessellation MSAA."
+    },
+    {
+      "name": "primitive_path_arc_fill",
+      "svg": "primitive_path_arc_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <path> arc commands should preserve path parser semantics through the loader."
+    },
+    {
+      "name": "primitive_path_arc_stroke",
+      "svg": "primitive_path_arc_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Original SVG <path> arc stroke should preserve path parser semantics before style/tessellation."
+    },
+    {
+      "name": "primitive_path_mixed_fill",
+      "svg": "primitive_path_mixed_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Original SVG <path> mixed H/V/Q/T/C/S commands should preserve parser semantics through the loader."
+    },
+    {
+      "name": "primitive_line_marker_end",
+      "svg": "primitive_line_marker_end.svg",
+      "args": [],
+      "description": "SVG marker-end should surface as additional fill geometry while preserving the source stroke path."
+    },
+    {
+      "name": "primitive_line_marker_viewbox_stroke",
+      "svg": "primitive_line_marker_viewbox_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "SVG marker viewBox scaling and marker child stroke should surface as additional stroke geometry."
+    },
+    {
+      "name": "primitive_marker_inherit_fill_stroke",
+      "svg": "primitive_marker_inherit_fill_stroke.svg",
+      "args": [],
+      "description": "Marker child paths should inherit fill, stroke, and currentColor-driven paint from the marker subtree."
+    },
+    {
+      "name": "primitive_marker_orient_variants",
+      "svg": "primitive_marker_orient_variants.svg",
+      "args": ["--fills-only"],
+      "description": "Marker preserveAspectRatio and orient variants should preserve their authored geometry through loader and tessellation capture."
+    },
+    {
+      "name": "primitive_path_curve_marker_mid",
+      "svg": "primitive_path_curve_marker_mid.svg",
+      "args": ["--fills-only"],
+      "description": "Curve marker-mid should anchor to authored path vertices instead of flattened curve samples."
+    },
+    {
+      "name": "primitive_path_closed_marker_mid",
+      "svg": "primitive_path_closed_marker_mid.svg",
+      "args": ["--fills-only"],
+      "description": "Closed-path marker-mid should anchor to each authored closed-subpath vertex."
+    },
+    {
+      "name": "primitive_path_arc_mixed_marker_mid",
+      "svg": "primitive_path_arc_mixed_marker_mid.svg",
+      "args": ["--fills-only"],
+      "description": "Arc-and-line path marker-mid should anchor to authored SVG command vertices, not arc decomposition points."
+    },
+    {
+      "name": "primitive_path_relative_marker_mid",
+      "svg": "primitive_path_relative_marker_mid.svg",
+      "args": ["--fills-only"],
+      "description": "Relative path commands should preserve authored marker vertices exactly like their absolute equivalents."
+    },
+    {
+      "name": "primitive_path_multicontour_marker",
+      "svg": "primitive_path_multicontour_marker.svg",
+      "args": ["--fills-only"],
+      "description": "A single <path> with multiple contours should keep marker placement isolated per contour."
+    },
+    {
+      "name": "primitive_path_closed_all_markers",
+      "svg": "primitive_path_closed_all_markers.svg",
+      "args": ["--fills-only"],
+      "description": "Closed-path marker-start/mid/end should all surface with their expected overlap at the closing vertex."
+    },
+    {
+      "name": "primitive_path_relative_arc_multicontour_marker",
+      "svg": "primitive_path_relative_arc_multicontour_marker.svg",
+      "args": ["--fills-only"],
+      "description": "A single path mixing relative commands, arc commands, and multiple contours should preserve authored marker vertices on every contour."
+    },
+    {
+      "name": "primitive_marker_style_combo",
+      "svg": "primitive_marker_style_combo.svg",
+      "args": [],
+      "description": "Marker subtree opacity, hidden children, and currentColor-driven paint should preserve browser-like visibility and alpha composition."
+    },
+    {
+      "name": "primitive_marker_transform_combo",
+      "svg": "primitive_marker_transform_combo.svg",
+      "args": ["--fills-only"],
+      "description": "Marker geometry should preserve combined marker viewBox scaling, node transforms, and group transforms."
+    },
+    {
+      "name": "primitive_marker_dash_combo",
+      "svg": "primitive_marker_dash_combo.svg",
+      "args": [],
+      "description": "Dashed marker-bearing strokes should preserve dash style and authored marker anchors together."
+    },
+    {
+      "name": "primitive_node_mix_fill",
+      "svg": "primitive_node_mix_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Mixed SVG fill primitives should preserve node order and per-node path semantics through the DOM -> asPath loader."
+    },
+    {
+      "name": "primitive_node_mix_stroke",
+      "svg": "primitive_node_mix_stroke.svg",
+      "args": ["--strokes-only"],
+      "description": "Mixed SVG stroke primitives should preserve node order, contour splits, and per-node path semantics before tessellation."
+    },
+    {
+      "name": "prechop_fill",
+      "svg": "../phase0_cases/prechop_fill.svg",
+      "args": ["--fills-only", "--view-scale=256"],
+      "description": "Pre-chop candidate fill should keep identical input semantics."
+    },
+    {
+      "name": "spaces_full",
+      "svg": "../spaces.svg",
+      "args": [],
+      "description": "Current mixed regression sample with fills and strokes."
+    }
+  ]
+}

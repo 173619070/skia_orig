@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
+  <defs>
+    <marker id="MarkerRelativeArcMulti"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            orient="auto">
+      <path d="M 0,0 L 10,0 L 10,10 L 0,10 z" fill="#8844ff" />
+    </marker>
+  </defs>
+  <path id="relative_arc_multicontour_marker_path"
+        d="m 20,80 a 30,30 0 0 1 60,0 l 60,0 m -120,-40 l 40,0 a 20,20 0 0 1 40,40"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        marker-start="url(#MarkerRelativeArcMulti)"
+        marker-mid="url(#MarkerRelativeArcMulti)"
+        marker-end="url(#MarkerRelativeArcMulti)" />
+</svg>

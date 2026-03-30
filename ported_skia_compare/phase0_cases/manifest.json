@@ -1,0 +1,71 @@
+{
+  "suite": "phase0",
+  "cases": [
+    {
+      "name": "convex_fill",
+      "svg": "convex_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Simple convex fill routed through PathTessellateOp."
+    },
+    {
+      "name": "nonconvex_fill",
+      "svg": "nonconvex_fill.svg",
+      "args": ["--fills-only"],
+      "description": "Non-convex winding fill for stencil-cover or inner-triangulate routing."
+    },
+    {
+      "name": "evenodd_hole",
+      "svg": "evenodd_hole.svg",
+      "args": ["--fills-only"],
+      "description": "Even-odd fill with an interior hole."
+    },
+    {
+      "name": "nonconvex_fill_no_vertexid",
+      "svg": "nonconvex_fill.svg",
+      "args": ["--fills-only", "--vertex-id=false"],
+      "description": "Non-convex fill with vertexID fallback disabled."
+    },
+    {
+      "name": "nonconvex_fill_stencil_clip",
+      "svg": "nonconvex_fill.svg",
+      "args": ["--fills-only", "--stencil-clip"],
+      "description": "Non-convex fill with stencil-clip enabled."
+    },
+    {
+      "name": "stroke_line",
+      "svg": "stroke_line.svg",
+      "args": ["--strokes-only"],
+      "description": "Polyline stroke with round joins and caps."
+    },
+    {
+      "name": "stroke_line_no_vertexid",
+      "svg": "stroke_line.svg",
+      "args": ["--strokes-only", "--vertex-id=false"],
+      "description": "Polyline stroke with vertexID fallback disabled."
+    },
+    {
+      "name": "stroke_cubic",
+      "svg": "stroke_cubic.svg",
+      "args": ["--strokes-only"],
+      "description": "Current stroke pipeline on a cubic SVG path."
+    },
+    {
+      "name": "prechop_fill",
+      "svg": "prechop_fill.svg",
+      "args": ["--fills-only", "--view-scale=256"],
+      "description": "Large cubic fill that triggers pre-chop under the fitted viewport."
+    },
+    {
+      "name": "spaces_full",
+      "svg": "../spaces.svg",
+      "args": [],
+      "description": "Current mixed regression sample with fills and strokes."
+    },
+    {
+      "name": "spaces_msaa",
+      "svg": "../spaces.svg",
+      "args": ["--msaa"],
+      "description": "Current mixed regression sample with MSAA enabled."
+    }
+  ]
+}

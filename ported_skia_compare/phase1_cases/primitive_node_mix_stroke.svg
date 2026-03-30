@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 180"
+     fill="none"
+     stroke="#1d3557"
+     stroke-width="5"
+     stroke-linejoin="round">
+  <g transform="translate(4 2)">
+    <line id="line_a" x1="10" y1="20" x2="56" y2="44" />
+    <polyline id="polyline_b" points="72,42 92,14 110,30 128,8 144,30" />
+    <rect id="rect_c" x="154" y="12" width="40" height="28" rx="6" ry="4" />
+    <circle id="circle_d" cx="32" cy="88" r="16" />
+    <ellipse id="ellipse_e" cx="96" cy="86" rx="24" ry="14" />
+    <polygon id="polygon_f" points="152,98 172,70 198,82 192,112 164,118" />
+  </g>
+  <path id="path_g"
+        d="M 18 138
+           C 42 112 66 158 94 132
+           M 126 132
+           L 154 150
+           Q 168 160 184 140
+           T 216 146"
+        stroke="#457b9d"
+        stroke-width="6"
+        stroke-linecap="round" />
+</svg>

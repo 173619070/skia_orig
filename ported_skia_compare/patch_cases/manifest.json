@@ -1,0 +1,47 @@
+{
+  "suite": "patch_dump",
+  "cases": [
+    {
+      "name": "convex_fill",
+      "svg": "../phase0_cases/convex_fill.svg",
+      "args": [],
+      "description": "Convex fill should use wedge patches and match bitwise."
+    },
+    {
+      "name": "nonconvex_fill",
+      "svg": "../phase0_cases/nonconvex_fill.svg",
+      "args": [],
+      "description": "Non-convex fill should preserve curve-or-wedge routing."
+    },
+    {
+      "name": "evenodd_hole",
+      "svg": "../phase0_cases/evenodd_hole.svg",
+      "args": [],
+      "description": "Even-odd fill should match patch dump bytes."
+    },
+    {
+      "name": "primitive_rect_fill",
+      "svg": "../phase1_cases/primitive_rect_fill.svg",
+      "args": [],
+      "description": "Line-only rect fill should emit wedge patches."
+    },
+    {
+      "name": "primitive_circle_fill",
+      "svg": "../phase1_cases/primitive_circle_fill.svg",
+      "args": [],
+      "description": "Circle fill should emit wedge patches with fan point data."
+    },
+    {
+      "name": "prechop_fill",
+      "svg": "../phase0_cases/prechop_fill.svg",
+      "args": [],
+      "description": "Pre-chop enabled fill baseline."
+    },
+    {
+      "name": "spaces_full",
+      "svg": "../spaces.svg",
+      "args": [],
+      "description": "Mixed regression sample; patch dump compares visible fills only."
+    }
+  ]
+}

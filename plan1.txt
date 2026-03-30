@@ -1,0 +1,139 @@
+example\下是我的工程SkiaPathMeshCopiedDemo，ported_skia目录和子目录是拷贝来自原版Skia库的模块文件，目录树结构也保持一致，且几乎没有改过原版Skia库的代码，直接拷贝过来的，这样SkiaPathMeshCopiedDemo工程就不需要依赖庞大的Skia库，现在SkiaPathMeshCopiedDemo工程的主要工作是实现曲线展平，并且使用Vulkan渲染 ，
+但是，Google Skia 里没有“唯一一条”展平流程，按渲染/用途分 下面4 条主链路： 
+
+1、Ganesh 传统三角化填充（你现在看的 GrTriangulator 这条） 
+GrTriangulator::PathToTriangles
+-> pathToPolys
+-> pathToContours（这里做曲线线性化）
+-> contoursToPolys
+-> simplify
+-> tessellate
+-> polysToTriangles
+关键源码：
+GrTriangulator.h（官方自己写了 6 stages）
+GrTriangulator.cpp（Stage 1 线性化）
+GrTriangulator.cpp（cubic 用 cubicPointCount + generateCubicPoints）
+
+2、CPU 光栅填充（SkScan 扫描线） 
+SkScan::FillPath
+-> sk_fill_path
+-> SkBasicEdgeBuilder::buildEdges
+-> 边表扫描填充
+关键源码：
+SkScan_Path.cpp
+SkScan_Path.cpp
+SkEdgeBuilder.cpp（遍历 verb，conic/quad/cubic 处理）
+
+3、PathMeasure（测长/取点，不是填充渲染） 
+SkPathMeasure
+-> SkContourMeasureIter::Impl::buildSegments
+-> compute_quad_segs / compute_cubic_segs（递归细分）
+关键源码：
+SkPathMeasure.cpp
+SkContourMeasure.cpp
+SkContourMeasure.cpp
+
+4、现代 GPU Tessellation（Ganesh/Graphite） 
+TessellationPathRenderer::onDrawPath
+-> PathInnerTriangulateOp / PathStencilCoverOp
+-> PathCurveTessellator / StrokeTessellator
+-> 结合 Wang’s formula 在 CPU/GPU 上决定曲线分段级别
+关键源码：
+TessellationPathRenderer.cpp
+PathInnerTriangulateOp.cpp
+PathTessellator.cpp
+WangsFormula.h
+
+从以上4条主链路得出结论：“Google Skia 的展平流程”如果指 Ganesh 三角化填充，就是第 1 条；如果看 CPU 渲染或 PathMeasure，则是第 2/3 条，不经过 GrTriangulator。 
+以上就是“Google Skia 的展平流程”，SkiaPathMeshCopiedDemo工程选择的是第4条链路——现代 GPU Tessellation——就是为了展平，SkiaPathMeshCopiedDemo工程（下面直接称呼为demo），其中ported_skia目录和子目录拷贝自原版Skia库，直接拷贝原版Skia库模块文件。
+
+SkiaPathMeshCopiedDemo工程主线是：
+
+SVG -> 最小子集解析成 fill/stroke/path -> Capture 原版 Skia tessellation plan -> 上传每个 pass 的 vertex/index/instance buffer -> Vulkan render pass 执行
+
+1. SVG 加载
+
+在 demo 里打开文件后，入口是 SkiaPathMeshCopiedDemo.cpp:1982 的 MeshPanel::LoadSvgFile(...)。
+它先分别调用：
+SkiaSvgPathLoader.cpp:3412 LoadSvgFileToFillShapes(...)
+SkiaSvgPathLoader.cpp:3468 LoadSvgFileToStrokePaths(...)
+2. SVG 解析成你现在的最小子集
+
+SkiaSvgPathLoader.cpp 直接走原始 XML 主路径，不再依赖完整 SkSVGDOM。
+单个图元 line / rect / circle / ellipse / polygon / polyline / path 最终都在 SkiaSvgPathLoader.cpp:1642 build_shape_path(...) 里变成 SkPath。
+stroke、dash、marker、fill-rule、transform、样式继承这些，最后会在 SkiaSvgPathLoader.cpp:3065 append_stroke_outputs(...) 和相邻的 fill/marker 输出链里整理成：
+SvgFillShape
+SvgStrokePath
+3. 这里“展平”到底发生在哪
+
+主 fill 链并不先 CPU 展平成普通三角网格。
+真正会在 CPU 侧做一部分离散化/切分的主要是：
+stroke/dash/marker 相关的路径整理
+pre-chop
+某些 fan/cover pass 所需的上传数据准备
+现代 tessellation 主链里更关键的是：
+Wang’s formula：决定曲线需要多少细分
+TessellationPathRenderer.cpp:98
+StrokeTessellator.cpp:57
+Pre-chop：过大的曲线先切小
+Tessellation.h:59
+TessellationPathRenderer.cpp:127
+曲线细分/切分：stroke 里会对 cubic 做 chop
+StrokeTessellator.cpp:121
+4. 从 path capture 出 Skia 的 tess plan
+
+demo 在 SkiaPathMeshCopiedDemo.cpp:1477 BuildMeshFromSvgShapes(...) 里先算视口矩阵和 PatchPrepareOptions，并且固定 preChopCurvesIfNecessary=true。
+然后走 SkiaPathMeshCopiedDemo.cpp:1789 CaptureTessPlans(...)。
+每个 fill/stroke 最终都调用 SkiaTessCapture.cpp:1305 CapturePathDrawPlanOriginalSkia(...)。
+它内部的核心链是：
+SkiaTessCapture.cpp:1089 capture_path_draw_plan_ganesh_ops(...)
+SkiaTessCapture.cpp:870 execute_ganesh_tess_ops(...)
+SkiaTessCapture.cpp:828 collect_tess_passes_from_draws(...)
+SkiaTessCapture.cpp:606 make_tess_pass_plan(...)
+到这一步，CPU 拿到的是 TessCapturePlan，里面已经分成了多个 pass，比如：
+StencilCurvePatches
+StencilWedgePatches
+CoverBoundingBoxes
+StrokePatches
+FillFanTriangles
+5. fill 和 stroke 在原版 Skia 主链里的区别
+
+fill 的核心是 stencil + cover，不是单纯“先三角化完再画”：
+PathStencilCoverOp.cpp:256 onPrepare
+PathStencilCoverOp.cpp:354 onExecute
+stroke 的核心是 stroke patch tessellation：
+StrokeTessellator.cpp:168 prepare
+StrokeTessellator.cpp:194 draw
+6. plan 上传到 GPU
+
+demo 在 SkiaPathMeshCopiedDemo.cpp:1865 UploadTessPlans(...) 里，把每个 TessCapturePlan 交给：
+SkiaTessPlanVk.cpp:224 UploadTessCapturePlanToGpu(...)
+这里会把每个 pass 变成 VkTessPassGpu，分别准备：
+vertexBuffer
+indexBuffer
+instanceBuffer
+当前 SVG live 主线直接走的是 SkiaTessPlanVk.cpp 这条 per-pass 上传链。
+SkiaPatchVkUpload.cpp 现在更像旁边保留的通用 patch 上传工具，不是这条 SVG live 主线的直接入口。
+7. Vulkan 渲染执行
+
+command buffer 录制入口是 SkiaPathMeshCopiedDemo.cpp:2721 RecordCommandBuffer(...)。
+render pass 里会直接调用：
+SkiaPathMeshCopiedDemo.cpp:2755 m_planExecutor->execute(...)
+executor 分两步：
+SkiaVkTessPlanExecutor.cpp:1192 preparePipelines(...)
+SkiaVkTessPlanExecutor.cpp:1286 execute(...)
+它会按每个 pass 的 TessProgramInfo 选择 route、创建/缓存 pipeline、绑定 vertex/index/instance buffer、push constants，然后发 vkCmdDraw / vkCmdDrawIndexed。
+8. 现在这条最小主线里真正必须保留的文件
+
+SkiaSvgPathLoader.cpp
+SkSVGAttributeParser.cpp
+SkiaTessCapture.cpp
+TessellationPathRenderer.cpp
+StrokeTessellator.cpp
+PathStencilCoverOp.cpp
+SkiaTessPlanVk.cpp
+SkiaVkTessPlanExecutor.cpp
+SkiaPathMeshCopiedDemo.cpp
+
+
+上面总共8条，请先对比SkiaPathMeshCopiedDemo工程与原版Skia库的现代 GPU Tessellation流程，就是现在demo已经有的功能，其在数据结构、算法和流程是否与原版Skia库已经100%的一致了？

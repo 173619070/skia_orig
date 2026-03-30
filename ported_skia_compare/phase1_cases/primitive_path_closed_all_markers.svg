@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <marker id="MarkerClosedStart"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            orient="auto">
+      <path d="M 0,0 L 10,0 L 10,10 L 0,10 z" fill="#ff0000" />
+    </marker>
+    <marker id="MarkerClosedMid"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            orient="auto">
+      <path d="M 0,0 L 10,0 L 10,10 L 0,10 z" fill="#00ff00" />
+    </marker>
+    <marker id="MarkerClosedEnd"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            orient="auto">
+      <path d="M 0,0 L 10,0 L 10,10 L 0,10 z" fill="#0000ff" />
+    </marker>
+  </defs>
+  <path id="closed_all_markers_path"
+        d="M 20,20 L 60,20 L 60,60 L 20,60 z"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        marker-start="url(#MarkerClosedStart)"
+        marker-mid="url(#MarkerClosedMid)"
+        marker-end="url(#MarkerClosedEnd)" />
+</svg>

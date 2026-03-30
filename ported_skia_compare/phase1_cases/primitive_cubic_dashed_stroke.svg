@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="160" viewBox="0 0 256 160">
+  <path d="M 12 16 C 84 -20 112 120 170 28 Q 220 50 140 120 L 48 80"
+        fill="none"
+        stroke="#202020"
+        stroke-width="12"
+        stroke-linecap="round"
+        stroke-linejoin="miter"
+        stroke-miterlimit="4"
+        stroke-dasharray="18 9 6 9"
+        stroke-dashoffset="4" />
+</svg>

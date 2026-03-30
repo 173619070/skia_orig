@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80">
+  <defs>
+    <marker id="MarkerMultiContour"
+            markerUnits="userSpaceOnUse"
+            markerWidth="10"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            orient="auto">
+      <path d="M 0,0 L 10,0 L 10,10 L 0,10 z" fill="#cc00cc" />
+    </marker>
+  </defs>
+  <path id="multicontour_marker_path"
+        d="M 20,20 L 60,20 L 60,60 M 100,20 L 140,20 L 140,60"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        marker-start="url(#MarkerMultiContour)"
+        marker-mid="url(#MarkerMultiContour)"
+        marker-end="url(#MarkerMultiContour)" />
+</svg>

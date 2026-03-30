@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="80" viewBox="0 0 128 80">
+  <defs>
+    <marker id="Arrow2Lend" markerWidth="8" markerHeight="8" refX="0" refY="0" orient="auto">
+      <path d="M 0,0 -6,3 -6,-3 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <line
+      id="marker_line"
+      x1="12"
+      y1="40"
+      x2="108"
+      y2="40"
+      style="fill:none;stroke:#000000;stroke-width:2;marker-end:url(#Arrow2Lend)" />
+</svg>

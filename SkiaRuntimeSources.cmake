@@ -1,0 +1,205 @@
+set(PORTED_SKIA_BASE_SRCS
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkArenaAlloc.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkBezierCurves.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkBuffer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkContainers.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkCubics.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkDebug.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkFloatingPoint.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkMalloc.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkQuads.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkSafeMath.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkSemaphore.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkSpinlock.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkTDArray.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkTSearch.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkUTF.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/base/SkUtils.cpp"
+)
+
+set(PORTED_SKIA_CORE_SRCS
+    "${EXAMPLE_ROOT}/SkiaBlenderCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaColorFilterCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaDataCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaFlattenableCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaImageFilterCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaMaskFilterCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaPathOpsCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaPathEffectCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaShaderCompat.cpp"
+    "${EXAMPLE_ROOT}/SkiaSurfacePropsCompat.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkColor.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkChecksum.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkContourMeasure.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkCubicClipper.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/effects/SkDashPathEffect.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkEdgeClipper.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkGeometry.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkLineClipper.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkIDChangeListener.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkMatrix.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkMatrixInvert.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPath.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathBuilder.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathData.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathIter.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathMeasure.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathPriv.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathRaw.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPathRawShapes.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPoint.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkQuadClipper.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkRRect.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkRect.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkStrokeRec.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkPaint.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkStroke.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkStrokerPriv.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkString.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/core/SkStringUtils.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/utils/SkDashPath.cpp"
+)
+
+set(PORTED_SKIA_SVG_PARSER_SRCS
+    "${EXAMPLE_ROOT}/ported_skia/src/utils/SkParse.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/utils/SkParsePath.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/xml/SkDOM.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/xml/SkXMLParser.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/modules/svg/src/SkSVGAttributeParser.cpp"
+)
+
+set(PATH_MESH_COPIED_SKIA_RUNTIME_SRCS
+    "${EXAMPLE_ROOT}/SkiaPathMeshPort.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuPrePrepare.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuOpFlushState.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuMeshDrawTarget.cpp"
+    "${EXAMPLE_ROOT}/SkiaTessCapture.cpp"
+    "${EXAMPLE_ROOT}/SkiaPathMeshCopied.cpp"
+    "${EXAMPLE_ROOT}/SkiaPatchVkUpload.cpp"
+    "${EXAMPLE_ROOT}/SkiaVkBufferUtils.cpp"
+    "${EXAMPLE_ROOT}/SkiaTessPlanVk.cpp"
+    "${EXAMPLE_ROOT}/SkiaVkTessPlanExecutor.cpp"
+    "${EXAMPLE_ROOT}/SkiaSvgPathLoader.cpp"
+    ${PORTED_SKIA_BASE_SRCS}
+    ${PORTED_SKIA_CORE_SRCS}
+    ${PORTED_SKIA_SVG_PARSER_SRCS}
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkLog_win.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkMemory_malloc.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrStencilSettings.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrDriverBugWorkarounds.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ResourceKey.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrThreadSafeCache.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/utils/SkEventTracer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrStyle.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrEagerVertexAllocator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrMeshDrawTarget.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/GrOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/PathRenderer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrVertexChunkArray.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrShape.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrStyledShape.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrPathUtils.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrTriangulator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/PathTessellator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/StrokeTessellator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/tessellate/Tessellation.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/tessellate/FixedCountBufferUtils.cpp"
+)
+
+set(PATH_MESH_COPIED_SKIA_PORTED_OP_HDRS
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/FillPathFlags.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathTessellateOp.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/StrokeTessellateOp.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/StrokeTessellator.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/GrStrokeTessellationShader.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathStencilCoverOp.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathInnerTriangulateOp.h"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/TessellationPathRenderer.h"
+)
+
+set(PATH_MESH_COPIED_SKIA_PORTED_OP_SRCS
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathTessellateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/StrokeTessellateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/GrStrokeTessellationShader.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathStencilCoverOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathInnerTriangulateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/TessellationPathRenderer.cpp"
+)
+
+set(PATH_MESH_COPIED_SKIA_PORTED_OP_FILES
+    ${PATH_MESH_COPIED_SKIA_PORTED_OP_HDRS}
+    ${PATH_MESH_COPIED_SKIA_PORTED_OP_SRCS}
+)
+set_source_files_properties(${PATH_MESH_COPIED_SKIA_PORTED_OP_HDRS} PROPERTIES HEADER_FILE_ONLY TRUE)
+
+set(PLAN_DUMP_COMMON_SRCS
+    "${EXAMPLE_ROOT}/SkiaPathMeshPort.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuPrePrepare.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuOpFlushState.cpp"
+    "${EXAMPLE_ROOT}/SkiaCpuMeshDrawTarget.cpp"
+    "${EXAMPLE_ROOT}/SkiaTessCapture.cpp"
+    "${EXAMPLE_ROOT}/SkiaPatchVkUpload.cpp"
+    "${EXAMPLE_ROOT}/SkiaVkBufferUtils.cpp"
+    "${EXAMPLE_ROOT}/SkiaTessPlanVk.cpp"
+    "${EXAMPLE_ROOT}/SkiaVkTessPlanExecutor.cpp"
+    "${COMPARE_ROOT}/SkiaGpuOracle.cpp"
+    "${EXAMPLE_ROOT}/SkiaSvgPathLoader.cpp"
+    "${COMPARE_ROOT}/SkiaPlanDumpIO.cpp"
+    "${COMPARE_ROOT}/SkiaPlanDumpToolShared.cpp"
+    ${PORTED_SKIA_BASE_SRCS}
+    ${PORTED_SKIA_CORE_SRCS}
+    ${PORTED_SKIA_SVG_PARSER_SRCS}
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkLog_win.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkMemory_malloc.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrStencilSettings.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ResourceKey.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrThreadSafeCache.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/utils/SkEventTracer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrStyle.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrEagerVertexAllocator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrMeshDrawTarget.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/GrOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/PathRenderer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/GrVertexChunkArray.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrShape.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrStyledShape.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/GrStrokeTessellationShader.cpp"
+)
+
+set(PATH_SIGNATURE_DUMP_SRCS
+    "${EXAMPLE_ROOT}/SkiaPathMeshPort.cpp"
+    "${EXAMPLE_ROOT}/SkiaSvgPathLoader.cpp"
+    ${PORTED_SKIA_BASE_SRCS}
+    ${PORTED_SKIA_CORE_SRCS}
+    ${PORTED_SKIA_SVG_PARSER_SRCS}
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkLog_win.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/ports/SkMemory_malloc.cpp"
+)
+
+set(PORTED_PLAN_DUMP_ALGO_SRCS
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrPathUtils.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/geometry/GrTriangulator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/PathTessellator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/tessellate/StrokeTessellator.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathTessellateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/StrokeTessellateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathStencilCoverOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathInnerTriangulateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/TessellationPathRenderer.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/tessellate/Tessellation.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/tessellate/FixedCountBufferUtils.cpp"
+)
+
+set(OFFICIAL_PLAN_DUMP_ALGO_SRCS
+    "${SKIA_ROOT}/src/gpu/ganesh/geometry/GrPathUtils.cpp"
+    "${SKIA_ROOT}/src/gpu/ganesh/geometry/GrTriangulator.cpp"
+    "${SKIA_ROOT}/src/gpu/ganesh/tessellate/PathTessellator.cpp"
+    "${SKIA_ROOT}/src/gpu/ganesh/tessellate/StrokeTessellator.cpp"
+    "${SKIA_ROOT}/src/gpu/ganesh/ops/PathTessellateOp.cpp"
+    "${SKIA_ROOT}/src/gpu/ganesh/ops/StrokeTessellateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathStencilCoverOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/PathInnerTriangulateOp.cpp"
+    "${EXAMPLE_ROOT}/ported_skia/src/gpu/ganesh/ops/TessellationPathRenderer.cpp"
+    "${SKIA_ROOT}/src/gpu/tessellate/Tessellation.cpp"
+    "${SKIA_ROOT}/src/gpu/tessellate/FixedCountBufferUtils.cpp"
+)

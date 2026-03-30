@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64">
+  <defs>
+    <marker id="MarkerAutoStartReverse"
+            markerUnits="userSpaceOnUse"
+            markerWidth="20"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            preserveAspectRatio="xMidYMid meet"
+            refX="10"
+            refY="5"
+            orient="auto-start-reverse">
+      <path d="M 0,0 L 10,5 L 0,10 z" fill="#ff0000" />
+    </marker>
+    <marker id="MarkerFixed90"
+            markerUnits="userSpaceOnUse"
+            markerWidth="20"
+            markerHeight="10"
+            viewBox="0 0 10 10"
+            preserveAspectRatio="none"
+            refX="10"
+            refY="5"
+            orient="90">
+      <path d="M 0,0 L 10,5 L 0,10 z" fill="#0000ff" />
+    </marker>
+  </defs>
+  <line id="marker_orient_start"
+        x1="20"
+        y1="20"
+        x2="80"
+        y2="20"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        marker-start="url(#MarkerAutoStartReverse)" />
+  <line id="marker_orient_end"
+        x1="20"
+        y1="40"
+        x2="90"
+        y2="40"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        marker-end="url(#MarkerFixed90)" />
+</svg>
